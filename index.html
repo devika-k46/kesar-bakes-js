@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kesar Bakes, a fictional eggless home bakery in Indore.">
+<title>Kesar Bakes | Eggless home bakery</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Verdana,sans-serif;background:#FFF6E9;color:#4A2C21;line-height:1.6}
+header,section,footer{padding:32px max(20px,calc(50% - 480px))}
+h1,h2,h3{font-family:Georgia,serif;margin:8px 0 12px}
+h1{font-size:2.3rem}
+a{color:#4A2C21}
+nav{display:flex;flex-wrap:wrap;gap:16px}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.hero>*{flex:1 1 280px;min-width:0}
+img{width:100%;height:auto;border-radius:16px}
+.btn,button{display:inline-block;background:#4A2C21;color:#FFF6E9;border:0;border-radius:8px;padding:12px 20px;font:inherit;text-decoration:none;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px}
+article,blockquote{background:#fff;border-top:5px solid #5C8D4F;border-radius:10px;padding:16px}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select,textarea{width:100%;max-width:480px;padding:10px;font:inherit;border:2px solid #4A2C21;border-radius:8px}
+.err{color:#9B1C1C;display:block}
+footer{background:#4A2C21;color:#FFF6E9}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{margin:0;background:#fff;color:#4A2C21;border:2px solid #4A2C21}
+.filters button[aria-pressed="true"]{background:#4A2C21;color:#FFF6E9}
+#cart-list{list-style:none}
+#cart-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #4A2C21}
+#cart-list span{flex:1 1 200px}
+#cart-list button{margin:0;padding:6px 14px}
+</style>
+</head>
+<body>
+<header><strong>Kesar Bakes</strong><nav aria-label="Main"><a href="#menu">Menu</a><a href="#cart">Cart</a><a href="#why">Why us</a><a href="#reviews">Reviews</a><a href="#order">Order</a></nav></header>
+<main>
+<section class="hero"><div><h1>Eggless bakes, made at home in Indore</h1><p>Baked by a mother and daughter team since 2021.</p><p>Use code <strong>FIRSTBITE</strong> for 10% off your first order.</p><a class="btn" href="#order">Enquire now</a></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyMDAgMTQwJz48cmVjdCB3aWR0aD0nMjAwJyBoZWlnaHQ9JzE0MCcgZmlsbD0nI0U4QTMzRCcvPjxyZWN0IHg9JzUwJyB5PSc2NScgd2lkdGg9JzEwMCcgaGVpZ2h0PSc1MCcgcng9JzgnIGZpbGw9JyM0QTJDMjEnLz48cGF0aCBkPSdNNTAgODBxMTIgMTYgMjUgMHQyNSAwdDI1IDB0MjUgMFY3MnEwLTgtOC04SDU4cS04IDAtOCA4eicgZmlsbD0nI0ZGRjZFOScvPjxyZWN0IHg9Jzk3JyB5PSczOCcgd2lkdGg9JzYnIGhlaWdodD0nMjYnIGZpbGw9JyNGRkY2RTknLz48Y2lyY2xlIGN4PScxMDAnIGN5PSczMicgcj0nNicgZmlsbD0nIzRBMkMyMScvPjxyZWN0IHg9JzM1JyB5PScxMTUnIHdpZHRoPScxMzAnIGhlaWdodD0nNycgZmlsbD0nI0ZGRjZFOScvPjwvc3ZnPg==" width="200" height="140" alt="Illustration of a chocolate cake with cream icing and one candle"></section>
+<section id="menu"><h2>Menu</h2>
+<div id="filters" class="filters"></div>
+<div id="cards" class="grid"></div></section>
+<section id="cart"><h2>Your cart</h2>
+<ul id="cart-list"></ul>
+<p><strong id="total" aria-live="polite"></strong></p></section>
+<section id="why"><h2>Why us</h2><div class="grid"><article><h3>Eggless</h3><p>Everything is eggless unless you ask otherwise.</p></article><article><h3>Free delivery</h3><p>Within 5 km on orders above ₹800.</p></article><article><h3>Made for you</h3><p>Custom cakes with 24 hours' notice.</p></article></div></section>
+<section id="reviews"><h2>Reviews</h2><div class="grid"><blockquote>“The kesar pista cake was the star of my mother's birthday.”<br><small>Sample review (fictional)</small></blockquote><blockquote>“Cookies that taste like home, and the delivery was on time.”<br><small>Sample review (fictional)</small></blockquote><blockquote>“Ordered brownies for office twice in one week.”<br><small>Sample review (fictional)</small></blockquote></div></section>
+<section id="order"><h2>Order enquiry</h2>
+<form id="f" novalidate>
+<label for="name">Your name</label><input id="name" required autocomplete="name"><span class="err" id="name-e"></span>
+<label for="phone">Phone (10 digits)</label><input id="phone" type="tel" required pattern="[0-9]{10}" autocomplete="tel-national"><span class="err" id="phone-e"></span>
+<label for="item">Item</label><select id="item" required><option value="">Choose an item</option><option>Kesar pista cake (500 g)</option><option>Chocolate truffle cake (500 g)</option><option>Custom birthday cake</option><option>Atta jaggery cookies (250 g)</option><option>Millet crackers (200 g)</option><option>Eggless brownies (box of 6)</option><option>Rose milk cupcakes (box of 4)</option><option>Whole-wheat banana bread</option></select><span class="err" id="item-e"></span>
+<label for="note">Message (optional)</label><textarea id="note" rows="3"></textarea>
+<button type="submit">Send enquiry</button>
+<p id="ok" role="status"></p>
+</form></section>
+</main>
+<footer><p>Kesar Bakes, Indore. Open Tuesday to Sunday, 10 am to 8 pm.</p><p>This is a fictional bakery made for a student project.</p></footer>
+<script>
+// 1. Menu items in an array
+var items=[
+ {name:'Kesar pista cake (500 g)',price:650,cat:'Cakes'},
+ {name:'Chocolate truffle cake (500 g)',price:600,cat:'Cakes'},
+ {name:'Custom birthday cake',price:1200,cat:'Cakes',label:'from ₹1,200 per kg'},
+ {name:'Atta jaggery cookies (250 g)',price:220,cat:'Cookies'},
+ {name:'Millet crackers (200 g)',price:180,cat:'Cookies'},
+ {name:'Eggless brownies (box of 6)',price:360,cat:'Brownies and cupcakes'},
+ {name:'Rose milk cupcakes (box of 4)',price:320,cat:'Brownies and cupcakes'},
+ {name:'Whole-wheat banana bread',price:280,cat:'Healthy bakes'}
+];
+
+function $(id){return document.getElementById(id);}
+function rupees(n){return '₹'+n.toLocaleString('en-IN');}
+function button(text,onClick){
+  var b=document.createElement('button');
+  b.type='button'; b.textContent=text; b.onclick=onClick;
+  return b;
+}
+
+// 2. Show cards and filter buttons
+var current='All';
+function showMenu(){
+  $('cards').innerHTML='';
+  items.forEach(function(item,i){
+    if(current!=='All' && item.cat!==current) return;
+    var card=document.createElement('article');
+    card.innerHTML='<h3>'+item.name+'</h3><p>'+(item.label||rupees(item.price))+'</p>';
+    card.appendChild(button('Add to cart',function(){change(i,1);}));
+    $('cards').appendChild(card);
+  });
+}
+['All','Cakes','Cookies','Brownies and cupcakes','Healthy bakes'].forEach(function(cat){
+  var b=button(cat,function(){
+    current=cat;
+    document.querySelectorAll('#filters button').forEach(function(x){
+      x.setAttribute('aria-pressed',x===b);
+    });
+    showMenu();
+  });
+  b.setAttribute('aria-pressed',cat==='All');
+  $('filters').appendChild(b);
+});
+
+// 3. Cart, saved in localStorage. Example: {0:2, 3:1}
+var cart={};
+try{cart=JSON.parse(localStorage.getItem('kesarCart'))||{};}catch(e){}
+
+function change(i,step){
+  cart[i]=(cart[i]||0)+step;
+  if(cart[i]<=0) delete cart[i];
+  try{localStorage.setItem('kesarCart',JSON.stringify(cart));}catch(e){}
+  showCart();
+}
+function showCart(){
+  var list=$('cart-list'), total=0;
+  list.innerHTML='';
+  Object.keys(cart).forEach(function(i){
+    var item=items[i], qty=cart[i];
+    total+=item.price*qty;
+    var li=document.createElement('li');
+    var text=document.createElement('span');
+    text.textContent=item.name+' × '+qty+' = '+rupees(item.price*qty);
+    li.appendChild(text);
+    li.appendChild(button('−',function(){change(i,-1);}));
+    li.appendChild(button('+',function(){change(i,1);}));
+    li.appendChild(button('Remove',function(){change(i,-cart[i]);}));
+    list.appendChild(li);
+  });
+  if(!total) list.innerHTML='<li>Your cart is empty.</li>';
+  $('total').textContent='Total: '+rupees(total)+(cart[2]?' (custom cake price may be higher)':'');
+}
+showMenu();
+showCart();
+
+// 4. Check the form before sending
+var msg={name:'Please enter your name.',phone:'Please enter a 10-digit phone number.',item:'Please choose an item.'};
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var bad=null;
+  for(var id in msg){
+    var el=document.getElementById(id), ok=el.checkValidity() && el.value.trim()!=='';
+    document.getElementById(id+'-e').textContent=ok?'':msg[id];
+    el.setAttribute('aria-invalid',!ok);
+    if(!ok && !bad) bad=el;
+  }
+  document.getElementById('ok').textContent=bad?'':'Thank you! This is a demo, so nothing was sent.';
+  if(bad) bad.focus();
+});
+</script>
+</body>
+</html>
