@@ -7,3 +7,4 @@ Student project: a fictional eggless home bakery page.
 - Cart: add, remove, change quantity, total in rupees
 - Cart saved in localStorage
 - Order form checks name, phone and item
+Live link: https://devika-k46.github.io/kesar-bakes-js/
